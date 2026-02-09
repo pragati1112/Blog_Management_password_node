@@ -13,7 +13,18 @@
   <header class="navbar">
     <div class="container">
       <a href="/blogs" class="brand">PragBlog.</a>
-      <a href="/blogs/new" class="nav-link">Write Post</a>
+      <div>
+        <% if (!user) { %>
+          <a href="/login" class="nav-link">Login</a>
+          <a href="/register" class="nav-link">Register</a>
+          <% } else { %>
+            <span style="color: white; margin-right: 1rem;">Welcome, <%= user.username %></span>
+            <a href="/blogs/new" class="nav-link">Write Post</a>
+            <form action="/logout" method="POST" style="display: inline;">
+              <button type="submit" class="nav-link" style="border: none; cursor: pointer;">Logout</button>
+            </form>
+            <% } %>
+      </div>
     </div>
   </header>
 
